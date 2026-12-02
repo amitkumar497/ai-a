@@ -1,0 +1,6 @@
+{
+  "name": "AMIT EDU AI",
+  "description": "Your Personal AI Teacher – Learn Anything, Anywhere. Interactive 3D AI Avatar Teacher, AI Camera Question Solver, Live Voice Tutor, AI Quiz System, and Student & Admin Dashboards.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

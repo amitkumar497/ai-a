@@ -1,0 +1,36 @@
+{
+  "subscriptions": {
+    "guest_127_0_0_1": {
+      "planId": "student",
+      "updatedAt": "2026-12-02T13:54:45.886Z",
+      "receiptId": "rcpt_78d194f8560b"
+    }
+  },
+  "orders": {
+    "order_amit_1796219685730_6353c918": {
+      "orderId": "order_amit_1796219685730_6353c918",
+      "userId": "guest_127_0_0_1",
+      "planId": "student",
+      "amountInr": 99,
+      "status": "verified",
+      "createdAt": "2026-12-02T13:54:45.730Z",
+      "paymentId": "pay_amit_8965126f4448",
+      "verifiedAt": "2026-12-02T13:54:45.886Z"
+    }
+  },
+  "usageByKey": {
+    "guest_127_0_0_1": {
+      "date": "2026-12-02",
+      "tutor": 1,
+      "camera": 1,
+      "quiz": 1
+    }
+  },
+  "totalAiCalls": 3,
+  "featureCounts": {
+    "tutor": 1,
+    "camera": 1,
+    "quiz": 1,
+    "voice": 0
+  }
+}

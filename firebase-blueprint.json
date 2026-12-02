@@ -1,0 +1,518 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or admin profile, educational preferences, safety settings, and usage counters.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "admin"]
+        },
+        "classGroup": {
+          "type": "string",
+          "enum": ["1-5", "6-8", "9-10", "11-12"]
+        },
+        "board": {
+          "type": "string",
+          "enum": ["CBSE", "ICSE", "State Board", "NCERT"]
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["English", "Hindi", "Bilingual"]
+        },
+        "avatarPersona": {
+          "type": "string",
+          "enum": ["male", "female"]
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["free", "student", "premium", "family"]
+        },
+        "lastReceiptId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "parentalConsent": {
+          "type": "boolean"
+        },
+        "parentEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "childSafeMode": {
+          "type": "boolean"
+        },
+        "aiQuestionsUsed": {
+          "type": "integer"
+        },
+        "cameraQuestionsUsed": {
+          "type": "integer"
+        },
+        "completedLessons": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "role",
+        "classGroup",
+        "board",
+        "preferredLanguage",
+        "avatarPersona",
+        "plan",
+        "parentalConsent",
+        "childSafeMode",
+        "aiQuestionsUsed",
+        "cameraQuestionsUsed",
+        "completedLessons",
+        "streakDays",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedQuestion": {
+      "title": "SavedQuestion",
+      "description": "Bookmarked AI tutor or camera solver Q&A item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "classGroup": {
+          "type": "string",
+          "enum": ["1-5", "6-8", "9-10", "11-12"]
+        },
+        "board": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "question": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "source": {
+          "type": "string",
+          "enum": ["tutor", "camera"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "subject",
+        "classGroup",
+        "board",
+        "question",
+        "answer",
+        "source",
+        "createdAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed AI quiz attempt with score and accuracy.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "classGroup": {
+          "type": "string",
+          "enum": ["1-5", "6-8", "9-10", "11-12"]
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["daily", "practice"]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "subject",
+        "classGroup",
+        "topic",
+        "mode",
+        "score",
+        "totalQuestions",
+        "accuracy",
+        "createdAt"
+      ]
+    },
+    "LearningHistoryEntry": {
+      "title": "LearningHistoryEntry",
+      "description": "Chronological record of student learning activities.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["lesson", "camera", "quiz", "voice"]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "subject",
+        "title",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Managed educational course module.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "classGroup": {
+          "type": "string",
+          "enum": ["1-5", "6-8", "9-10", "11-12"]
+        },
+        "board": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "lessonsCount": {
+          "type": "integer"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "subject",
+        "classGroup",
+        "board",
+        "description",
+        "lessonsCount",
+        "isPublished",
+        "createdAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform announcement published by an admin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "audience": {
+          "type": "string",
+          "enum": ["all", "students", "premium"]
+        },
+        "authorEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "body",
+        "audience",
+        "authorEmail",
+        "createdAt"
+      ]
+    },
+    "PaymentReceipt": {
+      "title": "PaymentReceipt",
+      "description": "Server-verified subscription payment receipt.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["student", "premium", "family"]
+        },
+        "amountInr": {
+          "type": "integer"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "paymentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["verified"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "planId",
+        "amountInr",
+        "orderId",
+        "paymentId",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AiUsageLog": {
+      "title": "AiUsageLog",
+      "description": "AI usage telemetry for admin monitoring.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "feature": {
+          "type": "string",
+          "enum": ["tutor", "camera", "quiz", "voice"]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "tokensEstimate": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "feature",
+        "subject",
+        "tokensEstimate",
+        "createdAt"
+      ]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Authorized admin UID registry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 64
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and subscription tier isolated to owner or admin."
+    },
+    "/users/{userId}/savedQuestions/{questionId}": {
+      "schema": { "$ref": "#/entities/SavedQuestion" },
+      "description": "Student saved Q&A items."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student quiz attempts and scores."
+    },
+    "/users/{userId}/learningHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/LearningHistoryEntry" },
+      "description": "Student learning activity history."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Managed course catalog."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Platform announcements managed by admins."
+    },
+    "/paymentReceipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/PaymentReceipt" },
+      "description": "Verified payment receipts isolated to owner or admin."
+    },
+    "/aiUsageLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AiUsageLog" },
+      "description": "AI usage logs for admin monitoring."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Authorized admin accounts."
+    }
+  }
+}
